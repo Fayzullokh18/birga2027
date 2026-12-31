@@ -15,7 +15,9 @@ function scenes(a, me) {
   if (gv) S.push({ bg: ["#0f2f3f", "#d98a3a"], m: a.gave === "Asab" ? "sad" : "love", im: [img(Q("gave"), a.gave, "star"), "glowing-star"], fx: "big", k: "2026 sizga berdi", t: a.gave, s: gv });
   const mo = { "Kulib o‘tdi": ["laugh", "Kulgan kuningiz yig‘laganidan ko‘p bo‘ldi"], "Yig‘lab o‘tdi": ["sad", "Lekin mana, shu yergacha yetib keldingiz"], "Uxlab o‘tdi": ["sleep", "Ssenariy yozilgan, faqat aktyor uxlab qolgan"], "Uchib o‘tdi": ["wow", "Yanvardan dekabrgacha bitta kiprik qoqish"], "Zo‘r o‘tdi": ["cool", "Ko‘zoynakni yechmang, hali davomi bor"] }[a.mood];
   if (mo) S.push({ bg: ["#43204f", "#ff8a5c"], m: mo[0], im: [img(Q("mood"), a.mood, "star")], fx: "rain", k: "Yilning bir og‘iz bahosi", t: a.mood, s: mo[1] });
-  if (a.moment) S.push({ bg: ["#2a2f6e", "#e08a3c"], m: "wow", im: [img(Q("moment"), a.moment, "glowing-star"), "star"], fx: "big", k: "Eng esda qolgan voqea", t: a.moment, s: "Buni nevaralarga ham aytib berasiz" });
+  const mn = (a.men || "").split(", ").filter(Boolean);
+  if (mn.length) S.push({ bg: ["#123f3a", "#d79a35"], m: "cool", im: mn.slice(0, 5).map(x => img(Q("men"), x, "star")), fx: "orbit", k: "2026-yilda men", t: mn[0], s: mn.length > 3 ? `${mn[1]}, yana ${mn.length - 2} ta ish` : mn.slice(1).join(", ") || "Bir yilga shuning o‘zi ham yetadi" });
+  if (a.moment) S.push({ bg: ["#2a2f6e", "#e08a3c"], m: "wow", im: [img(Q("moment"), a.moment, "glowing-star"), "star"], fx: "big", k: "Eng qiziq voqea", t: a.moment, s: "Buni nevaralarga ham aytib berasiz" });
   if (a.quit) S.push({ bg: ["#1a2142", "#b8323f"], m: "laugh", im: [img(Q("quit"), a.quit, "bomb")], fx: "throw", k: "2027-yilda tashlaydi", t: a.quit, s: "Guvohlar bor, ortga yo‘l yo‘q" });
   S.push({ bg: ["#05070f", "#141a33"], m: null, im: ["wilted-flower"], fx: "still", k: "", t: "Yillar ketaveradi.", s: "Yoningizda qolgan odamlar esa sizniki." });
   if (a.promise) S.push({ bg: ["#14513f", "#ffc76b"], m: "cool", im: [img(Q("promise"), a.promise, "scroll"), "scroll"], fx: "big", k: "2027 uchun va’da", t: a.promise, s: `${CHAR} guvoh, qochib bo‘lmaydi` });
