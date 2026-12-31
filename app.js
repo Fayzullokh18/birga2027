@@ -11,6 +11,7 @@ const rand = n => Array.from({ length: n }, () => "abcdefghijklmnopqrstuvwxyz012
 let S = {}; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { }
 if (!S.id) S = { id: rand(16), a: {}, x: {}, step: 0, phase: "chat", best: 0 };
 if (!S.ref) S.ref = rand(10);
+S.a = { ...S.x, ...S.a };
 if (S.phase === "chat") { const i = QUESTIONS.findIndex(q => S.a[q.k] === undefined); S.step = i < 0 ? QUESTIONS.length : i; } // savollar tartibi o‘zgarsa ham hech biri qolib ketmaydi
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
 let me = {}, set = {}, top20 = [];
@@ -24,7 +25,7 @@ async function call(q, body) {
 }
 let saveT, dirty = false;
 function save(now) { store(); dirty = true; clearTimeout(saveT); saveT = setTimeout(push, now ? 0 : 2500); }
-const payload = () => ({ ...S.a, from, ref: S.ref, extra: Object.entries(S.x).map(([k, v]) => `${k}: ${v}`).join("; ") });
+const payload = () => ({ ...S.a, from, ref: S.ref, extra: QUESTIONS.filter(q => q.x && S.a[q.k]).map(q => `${q.k}: ${S.a[q.k].replace(/;/g, ",")}`).join("; ") });
 async function push(n = 0) {
   if (!dirty) return; dirty = false;
   const a = payload();
@@ -57,9 +58,9 @@ if (window.visualViewport) { const f = () => { const v = visualViewport; documen
 function gate() {
   document.body.className = "gate" + (party ? " newyear" : ""); mood("salom"); main.innerHTML = "";
   const c = el("div", "hello"); const h = el("h1", "", "Assalomu alaykum!"); const p = el("p", "lead", "");
-  const hi = () => { p.textContent = `Kamina do‘stingiz ${HOST}. Qishda shunaqa ${CHAR}ga aylanib qolaman. Keling, siz bilan biroz suhbatlashamiz: oxirida sizni sovg‘a va sirli xat kutyapti.`; }; hi(); init.then(hi);
+  const hi = () => { p.textContent = `Kamina do‘stingiz ${HOST}. Qishda shunaqa ${CHAR}ga aylanib qolaman. Biroz suhbatlashamiz, oxirida sizni sovg‘a va sirli xat kutyapti.`; }; hi(); init.then(hi);
   const back = S.step > 0;
-  c.append(h, p, btn(back ? "Davom etamiz" : "Suhbatni boshlash", "cta", async () => { Sound.play(S.phase === "chat" ? 1 : 2); mood("love"); document.body.className = party ? "newyear" : ""; Scene.boom(innerWidth / 2, innerHeight / 3); await init; Sound.setup(set); go(); }), el("p", "note", from ? "Javoblaringizni faqat sayt egasi Fayzulloh Narzullayev ko‘radi, sizga havola yuborgan do‘stingiz ko‘rmaydi. O‘yin reytingida ismingiz va ochkongiz hammaga ko‘rinadi." : "Javoblaringizni faqat Fayzulloh ko‘radi. O‘yin reytingida esa ismingiz va ochkongiz hammaga ko‘rinadi."));
+  c.append(h, p, el("p", "note", from ? "Javoblaringizni sayt egasi Fayzulloh Narzullayevga yetkazaman 😉" : "Javoblaringizni Fayzullohga yetkazaman 😉"), btn(back ? "Davom etamiz" : "Suhbatni boshlash", "cta", async () => { Sound.play(S.phase === "chat" ? 1 : 2); mood("love"); document.body.className = party ? "newyear" : ""; Scene.boom(innerWidth / 2, innerHeight / 3); await init; Sound.setup(set); go(); }));
   main.append(c); Scene.progress(back ? S.step / QUESTIONS.length : 0);
 }
 const PH = { chat, gift, letter: letterScreen, promise, video, share, hub };
@@ -67,7 +68,8 @@ function go(p) { if (p) { S.phase = p; save(); } if (S.phase !== "chat") Scene.p
 
 // --- suhbat
 let log, dock;
-function chatUI() { log = el("div", "log"); log.setAttribute("aria-live", "polite"); dock = el("div", "dock"); const k = el("div", "qcard"); k.append(log, dock); main.append(k); }
+function chatUI() { log = el("div", "log"); log.setAttribute("aria-live", "polite"); dock = el("div", "dock"); const k = el("div", "qcard"); k.append(el("div", "part"), log, dock); main.append(k); }
+function part(q) { const w = $(".part"), L = QUESTIONS.filter(x => x.p === q.p); w.innerHTML = ""; const d = el("div", "steps"); PARTS.forEach((_, i) => { const b = el("i"); b.style.setProperty("--f", i < q.p ? 1 : i > q.p ? 0 : L.indexOf(q) / L.length); d.append(b); }); w.append(el("b", "", PARTS[q.p].t), el("span", "", `${q.p + 1}-bo‘lim, jami ${PARTS.length} ta`), d); }
 const trim = () => { while (log.childElementCount > 2) log.firstChild.remove(); }; // eski gaplar ketadi, savol o‘rtada turadi
 const down = () => log.scrollTo({ top: 1e6, behavior: calm ? "auto" : "smooth" });
 async function say(t, m) { const b = el("div", "msg them"); b.append(el("span", "dots", "• • •")); log.append(b); trim(); down(); await wait(Math.min(1100, 350 + t.length * 7)); b.textContent = t; if (m) mood(m); Sound.fx("pop"); down(); }
@@ -92,7 +94,6 @@ function ask(q, a) {
       const run = e => { e.preventDefault(); k++; mood(["wow", "laugh"][k % 2]); Sound.fx("pop"); if (k >= 6) { n.textContent = q.yes; n.className = "cta"; n.style.transform = ""; n.onpointerdown = n.onpointerenter = null; n.onclick = null; setTimeout(() => n.onclick = () => done(q.yes), 450); return; } n.textContent = T[k]; const r = w.getBoundingClientRect(); n.style.transform = `translate(${(Math.random() - .5) * (r.width - 190)}px,${(k % 2 ? -1 : 1) * (18 + Math.random() * 30)}px) rotate(${(Math.random() - .5) * 26}deg)`; };
       n.onpointerdown = run; n.onpointerenter = e => e.pointerType === "mouse" && run(e); n.onclick = e => { if (e.detail === 0 && k < 6) run(e); }; w.append(y, n); dock.append(w);
     }
-    if (q.skip) dock.append(btn(SKIP, "skip", () => { dock.innerHTML = ""; mine(SKIP); ok(SKIP); }));
     down(); const i = $("input", dock); if (i && innerWidth >= 900) i.focus(); requestAnimationFrame(down);
   });
 }
@@ -100,8 +101,8 @@ async function chat() {
   chatUI(); const a = S.a;
   if (S.step) await say(`${first(a)}, qaytib keldingiz! To‘xtagan joyimizdan davom etamiz.`, "love");
   while (S.step < QUESTIONS.length) {
-    const q = QUESTIONS[S.step]; if (q.when && !q.when(a)) { a[q.k] = ""; S.step++; continue; }
-    if (q.k === "gave") await say("Yarmidan o‘tdik, chiroqlar ham yonib boryapti. Ko‘ryapsizmi?", "happy");
+    const q = QUESTIONS[S.step]; if (a[q.k] !== undefined) { S.step++; continue; } if (q.when && !q.when(a)) { a[q.k] = ""; S.step++; continue; }
+    part(q); if (PARTS[q.p].intro && QUESTIONS.find(x => x.p === q.p) === q) await say(PARTS[q.p].intro, "happy");
     await say(res(q.q, a), "think"); a[q.k] = await ask(q, a); if (!log.isConnected) return;
     const [t, m] = q.r(a, me); S.step++; save(); Scene.progress(S.step / QUESTIONS.length); await say(t, m); await wait(650);
   }
@@ -177,7 +178,7 @@ const home = s => s.append(btn("Orqaga", "ghost", () => go("hub")));
 
 function board(s, mineId) { const w = el("div", "board"); w.append(el("h3", "", "Do‘stlar reytingi")); const ol = el("ol"); if (!top20.length) w.append(el("p", "note", BACKEND ? "Hali hech kim o‘ynamadi. Birinchi bo‘ling!" : "Reyting tez orada ulanadi.")); top20.forEach((t, i) => { const l = el("li", t.id === mineId ? "you" : ""); l.append(el("i", "", String(i + 1)), el("span", "", t.name), el("b", "", String(t.score))); ol.append(l); }); w.append(ol); s.append(w); }
 function game() {
-  main.innerHTML = ""; const id = S.id.slice(-6), s = page("Sovg‘a yomg‘iri", `Barmog‘ingiz bilan ${CHAR}ni suring va sovg‘alarni qopga yig‘ing.`); const r = el("ul", "rules"); [["wrapped-gift", "Sovg‘a, +10"], ["chocolate-bar", "Shokolad, +15"], ["star", "Yulduz, +30"], ["alarm-clock", "Vaqt, +3 soniya"], ["bomb", "Bomba, −20"]].forEach(x => { const l = el("li"); l.append(icon(x[0], 40), el("span", "", x[1])); r.append(l); }); s.append(r, el("p", "note", "Ketma-ket 5 ta tutsangiz, ochkolar ×2, keyin ×3... ×5 gacha ko‘payadi."), btn("O‘yinni boshlash", "cta", play)); board(s, id); home(s);
+  main.innerHTML = ""; const id = S.id.slice(-6), s = page("Sovg‘a yomg‘iri", `Barmog‘ingiz bilan ${CHAR}ni suring va sovg‘alarni qopga yig‘ing. Ismingiz va ochkongiz reytingda hammaga ko‘rinadi.`); const r = el("ul", "rules"); [["wrapped-gift", "Sovg‘a, +10"], ["chocolate-bar", "Shokolad, +15"], ["star", "Yulduz, +30"], ["alarm-clock", "Vaqt, +3 soniya"], ["bomb", "Bomba, −20"]].forEach(x => { const l = el("li"); l.append(icon(x[0], 40), el("span", "", x[1])); r.append(l); }); s.append(r, el("p", "note", "Ketma-ket 5 ta tutsangiz, ochkolar ×2, keyin ×3... ×5 gacha ko‘payadi."), btn("O‘yinni boshlash", "cta", play)); board(s, id); home(s);
   function play() {
     main.innerHTML = ""; document.body.classList.add("quiet", "playing"); const g = el("div", "game"), h = el("div", "hud"), cv = el("canvas"), A = el("b", "", "0"), M = el("b", "mul", "×1"), T = el("b", "", "30"); h.append(A, M, T); g.append(h, cv); main.append(g);
     startGame(cv, (x, t, m) => { A.textContent = x; T.textContent = t; T.classList.toggle("low", t <= 5); M.textContent = "×" + m; M.classList.toggle("up", m > 1); }, async (x, c) => {

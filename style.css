@@ -112,3 +112,5 @@ body:not(.gate) .fir{width:min(24vw,250px)}
 .gate #garland{position:absolute;left:0;top:calc(112px + env(safe-area-inset-top));z-index:1}
 #momiq .mq{filter:drop-shadow(0 0 16px #ffb45a66) drop-shadow(0 10px 14px #0009) contrast(1.04)}
 @media(min-width:900px){.gate #garland{top:0}}
+.part{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:baseline;gap:5px 10px;padding:8px 10px 4px;flex:none;color:#4e567a;font-size:13px}.part:empty{display:none}.part b{font:400 17px "Yeseva One",serif;color:#a01f3b}.steps{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.steps i{height:5px;border-radius:3px;background:linear-gradient(90deg,#d79a35 calc(var(--f)*100%),#e2d6bd 0)}
+@media(max-width:899px){.gate #momiq{width:min(66vw,31vh)}.gate #garland{top:calc(104px + env(safe-area-inset-top))}.hello{gap:8px}}
