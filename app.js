@@ -161,7 +161,7 @@ function share() {
   const c = btn("Nusxa olish", "send", async () => { try { await navigator.clipboard.writeText(url); } catch (e) { const r = document.createRange(); r.selectNodeContents(f); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand("copy"); } c.textContent = "Nusxalandi"; Sound.fx("ding"); }); f.append(c);
   const t = el("a", "cta", "Telegramda yuborish"); t.href = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(txt)}`; t.target = "_blank"; t.rel = "noopener"; s.append(t);
   if (navigator.share) s.append(btn("Boshqa joyda ulashish", "ghost", () => navigator.share({ text: txt, url }).catch(() => { })));
-  s.append(el("p", "note", "Do‘stlaringiz hazillarda ismingizni, oilada nechanchi farzandligingizni, qiziqishlaringiz va tanlovlaringizni bilib oladi. Tug‘ilgan sanangiz va manzilingiz ularga ko‘rinmaydi."), btn("O‘yin va boshqalar", "ghost", () => go("hub")));
+  s.append(el("p", "note", "Do‘stlaringiz hazillarda ismingizni, qiziqishlaringiz va tanlovlaringizni bilib oladi. Tug‘ilgan sanangiz va manzilingiz ularga ko‘rinmaydi."), btn("O‘yin va boshqalar", "ghost", () => go("hub")));
 }
 
 // --- markaz
