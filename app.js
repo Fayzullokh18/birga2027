@@ -11,6 +11,7 @@ const rand = n => Array.from({ length: n }, () => "abcdefghijklmnopqrstuvwxyz012
 let S = {}; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { }
 if (!S.id) S = { id: rand(16), a: {}, x: {}, step: 0, phase: "chat", best: 0 };
 if (!S.ref) S.ref = rand(10);
+if (!S.a.promise) S.step = Math.min(S.step, QUESTIONS.length - 1); // savollar soni o‘zgarsa ham oxirgisi qolib ketmasin
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
 let me = {}, set = {}, top20 = [];
 // HOST: qahramon kimning nomidan gapiradi. Asosiy havolada Fayzulloh, zanjir havolasida uni yuborgan do‘st.
