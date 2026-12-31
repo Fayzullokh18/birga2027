@@ -15,7 +15,7 @@ function scenes(a, me) {
   if (mo) S.push({ bg: ["#43204f", "#ff8a5c"], m: mo[0], im: [img(Q("mood"), a.mood, "star")], fx: "rain", k: "Yilning bir og‘iz bahosi", t: a.mood, s: mo[1] });
   if (a.quit) S.push({ bg: ["#1a2142", "#b8323f"], m: "laugh", im: [img(Q("quit"), a.quit, "bomb")], fx: "throw", k: "2027-yilda tashlaydi", t: a.quit, s: "Guvohlar bor, ortga yo‘l yo‘q" });
   S.push({ bg: ["#05070f", "#141a33"], m: null, im: ["wilted-flower"], fx: "still", k: "", t: "Yillar ketaveradi.", s: "Yoningizda qolgan odamlar esa sizniki." });
-  if (a.promise) S.push({ bg: ["#14513f", "#ffc76b"], m: "cool", im: [img(Q("promise"), a.promise, "scroll"), "scroll"], fx: "big", k: "2027 uchun va’da", t: a.promise, s: "Maxluq guvoh, qochib bo‘lmaydi" });
+  if (a.promise) S.push({ bg: ["#14513f", "#ffc76b"], m: "cool", im: [img(Q("promise"), a.promise, "scroll"), "scroll"], fx: "big", k: "2027 uchun va’da", t: a.promise, s: "Ayiqpolvon guvoh, qochib bo‘lmaydi" });
   S.push({ bg: ["#0d1733", "#7a3f73"], m: "love", im: ["fireworks", "wrapped-gift", "christmas-tree", "party-popper"], fx: "finale", k: "Yangi yilingiz bilan", t: `${n}, 2027 sizniki!`, s: `Do‘stingiz ${HOST}` });
   return S;
 }
