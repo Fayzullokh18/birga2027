@@ -88,7 +88,7 @@ function ask(q, a) {
     }
     if (q.type === "runaway") {
       const w = el("div", "run"), y = btn(q.yes, "cta", () => done(q.yes)), n = btn(q.no, "no", null); let k = 0; const T = ["Yo‘q", "Tutolmaysiz!", "Bu yoqda!", "Sekinsiz-ku", "Yana bir urinib ko‘ring", "Charchadim..."];
-      const run = e => { e.preventDefault(); k++; mood(["wow", "laugh"][k % 2]); Sound.fx("pop"); if (k >= 6) { n.textContent = q.yes; n.className = "cta"; n.style.transform = ""; n.onpointerdown = n.onpointerenter = null; n.onclick = () => done(q.yes); return; } n.textContent = T[k]; const r = w.getBoundingClientRect(); n.style.transform = `translate(${(Math.random() - .5) * (r.width - 190)}px,${(k % 2 ? -1 : 1) * (18 + Math.random() * 30)}px) rotate(${(Math.random() - .5) * 26}deg)`; };
+      const run = e => { e.preventDefault(); k++; mood(["wow", "laugh"][k % 2]); Sound.fx("pop"); if (k >= 6) { n.textContent = q.yes; n.className = "cta"; n.style.transform = ""; n.onpointerdown = n.onpointerenter = null; n.onclick = null; setTimeout(() => n.onclick = () => done(q.yes), 450); return; } n.textContent = T[k]; const r = w.getBoundingClientRect(); n.style.transform = `translate(${(Math.random() - .5) * (r.width - 190)}px,${(k % 2 ? -1 : 1) * (18 + Math.random() * 30)}px) rotate(${(Math.random() - .5) * 26}deg)`; };
       n.onpointerdown = run; n.onpointerenter = e => e.pointerType === "mouse" && run(e); n.onclick = e => { if (e.detail === 0 && k < 6) run(e); }; w.append(y, n); dock.append(w);
     }
     if (q.skip) dock.append(btn(SKIP, "skip", () => { dock.innerHTML = ""; mine(SKIP); ok(SKIP); }));
