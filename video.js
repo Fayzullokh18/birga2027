@@ -22,12 +22,13 @@ function scenes(a, me) {
 function playVideo(cv, a, me, onDone) {
   const c = cv.getContext("2d"), { W, H, D } = VID, S = scenes(a, me), im = {}; cv.width = W; cv.height = H;
   S.flatMap(s => s.im).forEach(k => { if (!im[k]) { im[k] = new Image(); im[k].src = `img/${k}.webp`; } });
+  const BG = [1, 2, 3].map(n => { const i = new Image(); i.src = `img/manzara${n}-t.webp`; return i; });
   const ease = x => 1 - (1 - Math.max(0, Math.min(1, x))) ** 3, back = x => { x = Math.max(0, Math.min(1, x)) - 1; return x * x * (2.7 * x + 1.7) + 1; };
   const pic = (k, x, y, s, r = 0, al = 1) => { const i = im[k]; if (!i.complete || !i.width || al <= 0 || s <= 0) return; c.save(); c.globalAlpha *= al; c.translate(x, y); c.rotate(r); c.drawImage(i, -s / 2, -s / 2, s, s); c.restore(); };
   function fit(t, max, size, font, lines = 3) { for (; size > 26; size -= 4) { c.font = `${size}px ${font}`; const L = []; let l = ""; for (const w of t.split(" ")) { const z = l ? l + " " + w : w; if (c.measureText(z).width > max && l) { L.push(l); l = w; } else l = z; } L.push(l); if (L.length <= lines && L.every(z => c.measureText(z).width <= max)) return [L, size]; } return [[t], size]; }
   function draw(T) {
     const i = Math.min(S.length - 1, Math.floor(T / D)), s = S[i], t = T - i * D, g = c.createLinearGradient(0, 0, W * .4, H); g.addColorStop(0, s.bg[0]); g.addColorStop(1, s.bg[1]);
-    c.globalAlpha = 1; c.fillStyle = g; c.fillRect(0, 0, W, H);
+    const b = BG[Math.min(2, i * 3 / S.length | 0)], zm = 1.04 + .1 * t / D; c.globalAlpha = 1; c.fillStyle = g; c.fillRect(0, 0, W, H); if (b.complete && b.width && s.fx !== "still") { const w = Math.max(W, H * b.width / b.height) * zm, h = w * b.height / b.width; c.drawImage(b, (W - w) / 2, (H - h) / 2, w, h); c.globalAlpha = .5; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
     c.save(); c.translate(W / 2, 800); c.rotate(T * .06); c.fillStyle = "#fff"; c.globalAlpha = s.fx === "still" ? 0 : .06; for (let k = 0; k < 12; k++) { c.rotate(Math.PI / 6); c.beginPath(); c.moveTo(0, 0); c.lineTo(-110, -1300); c.lineTo(110, -1300); c.fill(); } c.restore();
     c.fillStyle = "#fff"; for (let k = 0; k < 46; k++) { c.globalAlpha = .5; c.beginPath(); c.arc((k * 137 + Math.sin(T + k) * 26) % W, (k * 211 + T * (50 + k % 5 * 22)) % H, 2 + k % 4, 0, 7); c.fill(); } c.globalAlpha = 1;
     const cx = W / 2, cy = 830, N = s.im.length, p = back(t / .6);

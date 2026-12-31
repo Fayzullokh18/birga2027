@@ -3,10 +3,8 @@
 html,body{height:100%;overflow:hidden;background:var(--night);color:var(--snow);font:400 17px/1.45 "Golos Text",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;border:0;background:none}
 :focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
-#scene,#snow{position:fixed;inset:0;width:100%;height:100%}#scene svg{width:100%;height:100%;display:block;transition:filter .8s}
+#scene,#snow{position:fixed;inset:0;width:100%;height:100%}
 #snow{pointer-events:none;z-index:1}
-body:not(.gate) #scene svg{filter:brightness(.36) saturate(.95)}
-.lamp{fill:#33406f;transition:fill .5s}.lamp.on{fill:var(--c);filter:drop-shadow(0 0 7px var(--c));animation:tw 2.2s infinite alternate}.lamp:nth-child(odd){animation-delay:-1.1s}
 @keyframes tw{to{opacity:.55}}
 body{display:flex;flex-direction:column;height:var(--vh)}
 #count{position:relative;z-index:2;display:flex;align-items:baseline;justify-content:center;gap:14px;padding:calc(8px + env(safe-area-inset-top)) 14px 6px;font-variant-numeric:tabular-nums}
@@ -26,7 +24,6 @@ body{display:flex;flex-direction:column;height:var(--vh)}
 #tv.off{display:none}
 .gate #tv{position:absolute;visibility:hidden}
 .gate #stage{margin-top:auto}.gate #momiq{width:min(60vw,34vh,330px);transform:translateX(min(17vw,90px))}
-#garland{position:relative;z-index:2;flex:none;display:flex;justify-content:space-between;height:15px;padding:0 10px;margin-top:6px;border-top:2px solid #16806f}#garland i{width:9px;height:13px;border-radius:3px 3px 7px 7px;background:#33406f;transition:.5s;--c:#ff5d73}#garland i:nth-child(3n){--c:#ffc76b}#garland i:nth-child(3n+1){--c:#7fe7ff}#garland .on{background:var(--c);box-shadow:0 2px 10px var(--c)}.gate #garland,.quiet #garland{display:none}
 #main{position:relative;z-index:3;flex:1;min-height:0;display:flex;flex-direction:column;width:100%;max-width:620px;margin:0 auto}
 .gate #main{flex:none}
 .hello{margin:-14px 12px calc(14px + env(safe-area-inset-bottom));padding:22px 20px 16px;border-radius:26px;background:var(--panel);text-align:center;display:grid;gap:12px;justify-items:center}
@@ -45,9 +42,9 @@ h1,h2{font:400 32px/1.12 "Yeseva One",serif;text-wrap:balance}h1{color:var(--lam
 .date select{padding:0 6px;flex:1 1 27%}.date .send{flex:1 1 100%}.shake{animation:sk .35s}@keyframes sk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .run{display:flex;justify-content:center;align-items:center;gap:16px;height:150px}.no{background:#2b3672;color:#fff;min-height:52px;padding:12px 22px;border-radius:16px;transition:transform .22s cubic-bezier(.3,1.6,.5,1);touch-action:none}
 .page{flex:1;overflow-y:auto;padding:18px 16px calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:15px;text-align:center}.page>:first-child{margin-top:auto}.page>:last-child{margin-bottom:auto}
-.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}.box{display:flex;flex-direction:column;align-items:center;gap:8px;transition:.4s;color:#fff}.box svg{width:100%;max-width:130px;overflow:visible}.b0{--b:#e23d5b;--r:#ffc76b}.b1{--b:#1f9e86;--r:#fff3df}.b2{--b:#7a5bd0;--r:#ff9fb0}.box rect{fill:var(--b)}.box .rib,.box .bow{fill:var(--r)}.box .lid{transform-origin:50% 48px;filter:brightness(1.12)}
+.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}.box{display:flex;flex-direction:column;align-items:center;gap:8px;transition:.4s;color:#fff}.box img{width:100%;max-width:170px;height:auto;filter:drop-shadow(0 12px 14px #000a);transition:transform .3s}.b0{--b:#e23d5b;--r:#ffc76b}.b1{--b:#1f9e86;--r:#fff3df}.b2{--b:#7a5bd0;--r:#ff9fb0}.box rect{fill:var(--b)}.box .rib,.box .bow{fill:var(--r)}.box .lid{transform-origin:50% 48px;filter:brightness(1.12)}
 .tag{background:var(--paper);color:var(--ink);font-size:14px;line-height:1.25;padding:7px 9px;border-radius:9px;transform:rotate(-2deg);opacity:.4}.tell .tag{opacity:1;animation:pop .4s cubic-bezier(.3,1.8,.5,1)}@keyframes pop{from{transform:scale(.4)}}
-.box:not(:disabled):hover svg{transform:translateY(-6px)}.box:disabled{cursor:default}.gone{opacity:.15;transform:scale(.8)}.shaking svg{animation:bx .14s infinite alternate}@keyframes bx{from{transform:rotate(-7deg) scale(1.12)}to{transform:rotate(7deg) scale(1.12)}}
+.box:not(:disabled):hover img{transform:translateY(-6px)}.box:disabled{cursor:default}.gone{opacity:.15;transform:scale(.8)}.shaking img{animation:bx .14s infinite alternate}@keyframes bx{from{transform:rotate(-7deg) scale(1.12)}to{transform:rotate(7deg) scale(1.12)}}
 .won{background:radial-gradient(circle,#ffc76b88,transparent 68%);padding:16px;animation:pop .6s cubic-bezier(.3,1.7,.5,1)}.won img{display:block}
 .bonus{display:flex;align-items:center;gap:12px;text-align:left;background:var(--panel);border-radius:18px;padding:12px 16px}
 .env{width:min(300px,84%)}.env svg{width:100%;display:block;overflow:visible}.seal{animation:pulse 1.3s infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes pulse{to{transform:scale(1.1)}}.flap{transform-origin:0 6px;transition:transform .7s}.open .flap{transform:scaleY(-.8)}.open .seal{animation:none;opacity:0;transition:.3s}
@@ -70,7 +67,48 @@ h1,h2{font:400 32px/1.12 "Yeseva One",serif;text-wrap:balance}h1{color:var(--lam
 @media(max-height:700px) and (max-width:899px){.gate #momiq{width:min(50vw,27vh)}.hello{padding:16px 16px 12px;gap:9px}.hello .lead{font-size:16px}.gate #stage{padding-top:0}}
 @media(max-width:374px){#count{gap:9px}#count p{font-size:12px}}
 .link{display:flex;align-items:center;gap:10px;width:100%;background:var(--panel);border-radius:18px;padding:10px 10px 10px 16px;text-align:left}.link span{flex:1;min-width:0;overflow-wrap:anywhere;font-size:15px;user-select:all}a.cta{text-decoration:none;display:inline-flex;align-items:center}
-.page .note{color:var(--snow)}body:not(.gate) #scene svg{filter:brightness(.3)}
+.page .note{color:var(--snow)}
 
 /* telefonda qahramon va qo‘shiq oynasi pastda, savollar o‘rtada; o‘yinda oyna tepada qoladi */
 #main{order:1}#stage{order:2;padding-bottom:calc(8px + env(safe-area-inset-bottom))}.gate #stage,.playing #stage{order:0}
+
+/* ---- ertak dizayni ---- */
+#scene{overflow:hidden;--px:0;--py:0}
+.sc{position:absolute;inset:-3%;background-size:cover;background-position:50% 100%;opacity:0;transition:opacity 1.6s,filter .8s;transform:translate(calc(var(--px)*-22px),calc(var(--py)*-12px))}.sc.on{opacity:1}
+body:not(.gate) .sc{filter:brightness(.72)}body.quiet .sc{filter:brightness(.45)}
+#scene:after{content:"";position:absolute;inset:0;background:linear-gradient(#070d24cc,#070d2400 24%)}
+.fir{position:absolute;top:-6px;width:min(38vw,330px);z-index:1;transform-origin:50% 0;animation:fir 7s ease-in-out infinite alternate;translate:calc(var(--px)*26px) calc(var(--py)*10px)}.fir.l{left:-14px}.fir.r{right:-14px;animation-delay:-3s}@keyframes fir{from{transform:rotate(-1.1deg)}to{transform:rotate(1.3deg)}}
+body:not(.gate) .fir{width:min(24vw,250px)}
+#eshik{position:fixed;inset:0;z-index:50;perspective:1500px;overflow:hidden;cursor:pointer}#eshik>div{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;background:#2b1710;transition:transform 2s cubic-bezier(.6,.02,.25,1),filter 2s}#eshik img{width:100%;height:100%;object-fit:cover;display:block}
+.dl{left:0;transform-origin:0 50%}.dr{right:0;transform-origin:100% 50%}.dl img{object-position:100% 40%}.dr img{transform:scaleX(-1);object-position:100% 40%}
+#eshik b{position:absolute;left:0;right:0;bottom:11%;text-align:center;font:400 clamp(44px,13vw,92px)/1 "Yeseva One",serif;color:#ffd98f;text-shadow:0 3px 0 #6b3412,0 8px 26px #000;transition:opacity .5s}
+#eshik.open{pointer-events:none}#eshik.open .dl{transform:rotateY(-104deg);filter:brightness(.5)}#eshik.open .dr{transform:rotateY(104deg);filter:brightness(.5)}#eshik.open b{opacity:0}
+#count,#count p,#count i,.gate #count p,.gate #count i{color:#fff;text-shadow:0 1px 6px #050a1e}#count b{color:#ffd98f;text-shadow:0 2px 8px #050a1e}.gate #count{gap:2px 20px}.gate #count b{font-size:clamp(38px,12vw,58px)}
+.hello,.qcard{border:24px solid #18347a;border-image:url(img/hoshiya.webp) 56 / 24px / 0 round;background:#fff7e8 padding-box;color:var(--ink);box-shadow:0 22px 50px #02061ab8;border-radius:0}
+.hello{padding:14px 14px 10px}.hello h1{color:#a01f3b}.hello .note{color:#4e567a}
+.gate #momiq{width:min(72vw,36vh,440px);transform:none}.gate #stage{margin-bottom:-6px}
+#momiq:before{content:"";position:absolute;left:12%;right:12%;bottom:-2%;height:9%;border-radius:50%;background:#0a0f2a;opacity:.5;filter:blur(8px)}#momiq .mq{position:relative}
+.qcard{margin:auto 10px;display:flex;flex-direction:column;min-height:0;max-height:calc(100% - 8px);animation:in .5s}
+.log{margin:0;padding:8px 8px 2px;flex:none}.log>:first-child:not(:last-child){font-size:16px}
+.msg{max-width:100%;padding:2px 4px}.them{background:none;color:var(--ink)}.them:last-child{font:400 23px/1.25 "Yeseva One",serif;text-wrap:balance}.them:not(:last-child){color:#4e567a}
+.me{background:#1b7466;color:#fff;padding:6px 15px;border-radius:14px}
+.dock{background:none;margin:0;padding:10px 2px 4px;border-radius:0;max-height:none;flex:1 1 auto;min-height:0}.dock:empty{min-height:56px}
+.qcard .chip{background:#1d3a86;box-shadow:0 3px 0 #0f2358}.qcard .chip:hover{background:#2a4da6}.qcard .chip.sel{background:#a01f3b;border-color:#ffc76b;box-shadow:0 3px 0 #5e0f21}.qcard .skip{color:#4e567a}
+.row input,.row select{background:#fff;color:var(--ink);border-color:#8b97c4}.row input::placeholder{color:#626b90}.qcard .no{background:#1d3a86}.qcard .send:disabled{background:#c9cde0;color:#545b7c}
+.cta{border:2px solid #ffc76b}
+.page h2,.page .lead,.page .note{text-shadow:0 1px 3px #050a1e,0 2px 14px #050a1e}.page h2{color:#ffe0a3}.page .paper,.page .board{text-shadow:none}
+.card,.bonus,.board,.link{background:#142152f0;box-shadow:inset 0 0 0 1.5px #ffc76b66,0 8px 20px #02061a80}.hot{background:#8f1f3df5}
+.boxes{gap:6px}.box .tag{transform:rotate(-2deg);box-shadow:0 4px 10px #0007}
+@media(max-height:700px) and (max-width:899px){.gate #momiq{width:min(62vw,34vh)}.hello,.qcard{border-width:18px;border-image-width:18px}.hello{padding:8px 8px 6px}.them:last-child{font-size:20px}}
+.kb .fir{display:none}
+@media(min-width:900px){body:not(.gate) #momiq{width:min(350px,calc(50vw - 300px),56vh);left:max(6px,calc(50vw - 680px))}.them:last-child{font-size:27px}.qcard{margin:auto 0}
+.gate #count{padding-left:0;order:0}body.gate{display:grid;grid-template:auto 1fr/1fr 1fr;align-items:end}.gate #count{grid-column:1/-1;justify-self:center;align-self:start}.gate #stage{justify-content:flex-end;margin:0;padding:0 10px 3vh}.gate #momiq{width:min(38vw,66vh,540px)}.gate #main{align-self:center;margin:0;max-width:520px}.hello{margin:0}.gate h1{font-size:40px}}
+@media(max-width:899px){body:not(.gate) .fir{top:46px;width:27vw}.hello .note{font-size:13px}}
+@media(min-width:900px){body:not(.gate) .mb{right:auto;left:2%;top:-14%;border-radius:50% 50% 8% 50%}body:not(.gate) #momiq{width:min(330px,calc(50vw - 318px),56vh)}}
+.page{background:radial-gradient(ellipse 62% 56% at 50% 48%,#070d24d9 30%,#070d2400 100%)}body:not(.gate) .sc{filter:brightness(.66)}
+.page .note{font-size:14.5px}
+#garland{position:relative;z-index:2;flex:none;width:100%;margin:0 0 -4px;pointer-events:none}#garland svg{display:block;width:100%;height:auto;overflow:visible}.quiet #garland{display:none}
+.gh,.gl{opacity:0;transition:opacity .8s}.gh{mix-blend-mode:screen}.on .gl{opacity:1}.on .gh{opacity:1;animation:gh 3.2s ease-in-out infinite;animation-delay:var(--d)}@keyframes gh{50%{opacity:.55}}
+.gate #garland{position:absolute;left:0;top:calc(112px + env(safe-area-inset-top));z-index:1}
+#momiq .mq{filter:drop-shadow(0 0 16px #ffb45a66) drop-shadow(0 10px 14px #0009) contrast(1.04)}
+@media(min-width:900px){.gate #garland{top:0}}

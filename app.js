@@ -63,15 +63,15 @@ function gate() {
   main.append(c); Scene.progress(back ? S.step / QUESTIONS.length : 0);
 }
 const PH = { chat, gift, letter: letterScreen, promise, video, share, hub };
-function go(p) { if (p) { S.phase = p; save(); } document.body.classList.remove("quiet"); main.innerHTML = ""; main.scrollTop = 0; scrollTo(0, 0); (PH[S.phase] || chat)(); }
+function go(p) { if (p) { S.phase = p; save(); } if (S.phase !== "chat") Scene.progress(1); document.body.classList.remove("quiet"); main.innerHTML = ""; main.scrollTop = 0; scrollTo(0, 0); (PH[S.phase] || chat)(); }
 
 // --- suhbat
 let log, dock;
-function chatUI() { log = el("div", "log"); log.setAttribute("aria-live", "polite"); dock = el("div", "dock"); main.append(log, dock); }
-const trim = () => { while (log.childElementCount > 3) log.firstChild.remove(); }; // eski gaplar ketadi, savol o‘rtada turadi
+function chatUI() { log = el("div", "log"); log.setAttribute("aria-live", "polite"); dock = el("div", "dock"); const k = el("div", "qcard"); k.append(log, dock); main.append(k); }
+const trim = () => { while (log.childElementCount > 2) log.firstChild.remove(); }; // eski gaplar ketadi, savol o‘rtada turadi
 const down = () => log.scrollTo({ top: 1e6, behavior: calm ? "auto" : "smooth" });
 async function say(t, m) { const b = el("div", "msg them"); b.append(el("span", "dots", "• • •")); log.append(b); trim(); down(); await wait(Math.min(1100, 350 + t.length * 7)); b.textContent = t; if (m) mood(m); Sound.fx("pop"); down(); }
-function mine(t) { log.append(el("div", "msg me", t)); trim(); down(); }
+function mine(t) { log.innerHTML = ""; log.append(el("div", "msg me", t)); trim(); down(); }
 const res = (v, a) => typeof v === "function" ? v(a) : v;
 
 function ask(q, a) {
@@ -115,7 +115,7 @@ const page = (h, p) => { const s = el("section", "page"); s.append(el("h2", "", 
 async function gift() {
   if (S.gift) return giftOpen(S.gift, true);
   mood("think"); const s = page("Uchta quti, bitta tanlov", "Avval har birining qiymatini aytaman. Ichida nima borligini esa yo‘q."), G = gifts(S.a).map(g => [Math.random(), g]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
-  const w = el("div", "boxes"); s.append(w); const B = G.map((g, i) => { const b = btn(null, "box b" + i, null); b.disabled = true; b.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><g class="lid"><rect x="8" y="30" width="84" height="18" rx="4"/><path class="rib" d="M43 30h14v18H43z"/><path class="bow" d="M50 30C20 28 20 4 34 8c10 3 14 14 16 22 2-8 6-19 16-22 14-4 14 20-16 22z"/></g><rect x="14" y="48" width="72" height="46" rx="4"/><path class="rib" d="M43 48h14v46H43z"/></svg>`; b.append(el("span", "tag", "?")); w.append(b); return b; });
+  const w = el("div", "boxes"); s.append(w); const B = G.map((g, i) => { const b = btn(null, "box b" + i, null); b.disabled = true; b.innerHTML = `<img src="img/quti${i}.webp" width="360" height="414" alt="">`; b.append(el("span", "tag", "?")); w.append(b); return b; });
   for (let i = 0; i < 3; i++) { await wait(calm ? 400 : 1100); if (!w.isConnected) return; B[i].classList.add("tell"); $(".tag", B[i]).textContent = G[i].tag; Sound.fx("ding"); }
   await wait(600); s.append(el("p", "lead", "Qaysi birini ochamiz? Ikkinchi imkoniyat bo‘lmaydi.")); mood("wow");
   B.forEach((b, i) => { b.disabled = false; b.onclick = async () => { B.forEach(x => { x.disabled = true; if (x !== b) x.classList.add("gone"); }); b.classList.add("shaking"); await wait(calm ? 300 : 1700); S.gift = G[i]; S.a.gift = G[i].t; save(true); main.innerHTML = ""; giftOpen(G[i]); }; });
@@ -189,3 +189,5 @@ function game() {
 }
 
 $("#momiq").setAttribute("aria-label", CHAR); loadMomiq(); gate();
+// --- o‘yma eshik ochilib, ertak boshlanadi
+{ const d = $("#eshik"), open = () => { d.classList.add("open"); setTimeout(() => d.remove(), 2300); }; if (calm) d.remove(); else { d.onclick = open; const img = [...d.querySelectorAll("img")].map(i => i.decode().catch(() => { })); Promise.race([Promise.all(img), wait(2500)]).then(() => wait(1100)).then(open); } }
