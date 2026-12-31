@@ -13,8 +13,8 @@ if (!S.id) S = { id: rand(16), a: {}, x: {}, step: 0, phase: "chat", best: 0 };
 if (!S.ref) S.ref = rand(10);
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
 let me = {}, set = {}, top20 = [];
-// HOST: Ayiqpolvon kimning nomidan gapiradi. Asosiy havolada Fayzulloh, zanjir havolasida uni yuborgan do‘st.
-let HOST = from ? "Ayiqpolvon" : "Fayzulloh";
+// HOST: qahramon kimning nomidan gapiradi. Asosiy havolada Fayzulloh, zanjir havolasida uni yuborgan do‘st.
+let HOST = from ? CHAR : "Fayzulloh";
 
 // --- jadval bilan aloqa
 async function call(q, body) {
@@ -32,7 +32,7 @@ async function push(n = 0) {
 addEventListener("visibilitychange", () => { if (document.hidden && dirty && BACKEND) { dirty = false; navigator.sendBeacon(BACKEND, JSON.stringify({ type: "save", id: S.id, answers: payload() })); } });
 const init = Promise.race([call("?d=" + from), wait(7000)]).then(d => { if (d && d.ok) { me = d.me; set = d.set; if (from && d.host) HOST = d.host; top20 = d.top; } Sound.setup(set); }).catch(() => { });
 
-// --- Ayiqpolvon kayfiyati
+// --- Qahramon kayfiyati
 let idleT, curMood;
 function mood(m) { if (m !== curMood) { curMood = m; $("#momiq").innerHTML = momiq(m); } $("#momiq").className = "m-" + m; clearTimeout(idleT); idleT = setTimeout(() => { if (!document.body.classList.contains("quiet") && !document.body.classList.contains("gate")) mood("sleep"); }, 28000); }
 addEventListener("pointerdown", () => { if (curMood === "sleep") mood("wow"); });
@@ -56,7 +56,7 @@ if (window.visualViewport) { const f = () => { const v = visualViewport; documen
 function gate() {
   document.body.className = "gate" + (party ? " newyear" : ""); mood("salom"); main.innerHTML = "";
   const c = el("div", "hello"); const h = el("h1", "", "Assalomu alaykum!"); const p = el("p", "lead", "");
-  const hi = () => { p.textContent = `Kamina do‘stingiz ${HOST}. Qishda shunaqa ayiqpolvonga aylanib qolaman. Keling, siz bilan biroz suhbatlashamiz: oxirida sizni sovg‘a va sirli xat kutyapti.`; }; hi(); init.then(hi);
+  const hi = () => { p.textContent = `Kamina do‘stingiz ${HOST}. Qishda shunaqa ${CHAR}ga aylanib qolaman. Keling, siz bilan biroz suhbatlashamiz: oxirida sizni sovg‘a va sirli xat kutyapti.`; }; hi(); init.then(hi);
   const back = S.step > 0;
   c.append(h, p, btn(back ? "Davom etamiz" : "Suhbatni boshlash", "cta", async () => { Sound.play(S.phase === "chat" ? 1 : 2); mood("love"); document.body.className = party ? "newyear" : ""; Scene.boom(innerWidth / 2, innerHeight / 3); await init; Sound.setup(set); go(); }), el("p", "note", from ? "Javoblaringizni faqat sayt egasi Fayzulloh Narzullayev ko‘radi, sizga havola yuborgan do‘stingiz ko‘rmaydi. O‘yin reytingida ismingiz va ochkongiz hammaga ko‘rinadi." : "Javoblaringizni faqat Fayzulloh ko‘radi. O‘yin reytingida esa ismingiz va ochkongiz hammaga ko‘rinadi."));
   main.append(c); Scene.progress(back ? S.step / QUESTIONS.length : 0);
@@ -132,7 +132,7 @@ async function letterScreen() {
 // --- va’da
 function promise() {
   mood("cool"); const s = page("2027-yil shartnomasi"), p = el("article", "paper deed"); const row = (a, b) => { const r = el("div", "sign"); r.append(el("span", a, b[0]), el("small", "", b[1])); return r; };
-  p.append(el("p", "", `Men, ${S.a.name}, Ayiqpolvon guvohligida 2027-yil uchun va’da beraman:`), el("p", "big", `“${S.a.promise}”`), el("p", "", "Va’da buzilsa, aybdor barcha do‘stlariga osh damlab beradi. Shartnoma kulgi bilan kuchga kiradi."));
+  p.append(el("p", "", `Men, ${S.a.name}, ${CHAR} guvohligida 2027-yil uchun va’da beraman:`), el("p", "big", `“${S.a.promise}”`), el("p", "", "Va’da buzilsa, aybdor barcha do‘stlariga osh damlab beradi. Shartnoma kulgi bilan kuchga kiradi."));
   const f = el("div", "signs"), m = row("hand", [first(S.a), "Va’da beruvchi"]), y = row("fay", from ? [HOST, `Guvoh: ${HOST}`] : ["Narzullayev", "Guvoh: F. Narzullayev"]); m.classList.add("wait"); y.classList.add("wait");
   y.insertAdjacentHTML("afterbegin", `<svg class="swash" viewBox="0 0 200 60" aria-hidden="true"><path pathLength="1" d="M22 40C2 30 4 8 22 10S34 44 60 48 150 42 194 34C160 42 110 50 96 57"/></svg>`); f.append(m, y); p.append(f); s.append(p);
   const b = btn("Imzo qo‘yaman", "cta", async () => { b.remove(); m.classList.remove("wait"); Sound.fx("pop"); await wait(900); y.classList.remove("wait"); await wait(calm ? 100 : 1300); p.classList.add("stamped"); p.append(el("div", "stamp", "2027 tasdiqlandi")); Sound.fx("bad"); mood("laugh"); await wait(500); s.append(btn("2026 sarhisobini ko‘rish", "cta", () => go("video"))); s.lastChild.scrollIntoView({ behavior: "smooth", block: "end" }); }); s.append(b);
@@ -152,8 +152,8 @@ function video() {
 
 // --- zanjir: har kim o‘z havolasini tarqatadi
 function share() {
-  mood("cool"); S.shared = true; save(true); const n = first(S.a), url = location.origin + location.pathname + "?d=" + S.ref, txt = `Ayiqpolvon mening nomimdan sizga bir nechta savol bermoqchi. Oxirida sovg‘a ham bor!`;
-  const s = page("Endi navbat sizda!", `${n}, bu sizning shaxsiy havolangiz. Uni ochgan do‘stlaringiz bilan Ayiqpolvon sizning nomingizdan gaplashadi: “Kamina do‘stingiz ${n}...”`);
+  mood("cool"); S.shared = true; save(true); const n = first(S.a), mos = S.a.gender === "Qiz bola", kim = mos ? ISM_QIZ : ISM_BOLA, url = location.origin + location.pathname.replace(/[^/]*$/, "") + (mos ? "qiz.html" : "") + "?d=" + S.ref, txt = `${kim} mening nomimdan sizga bir nechta savol bermoqchi. Oxirida sovg‘a ham bor!`;
+  const s = page("Endi navbat sizda!", `${n}, bu sizning shaxsiy havolangiz. Uni ochgan do‘stlaringiz bilan ${kim} sizning nomingizdan gaplashadi: “Kamina do‘stingiz ${n}...”`);
   const f = el("div", "link"); f.append(el("span", "", url.replace(/^https?:\/\//, ""))); s.append(f);
   const c = btn("Nusxa olish", "send", async () => { try { await navigator.clipboard.writeText(url); } catch (e) { const r = document.createRange(); r.selectNodeContents(f); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand("copy"); } c.textContent = "Nusxalandi"; Sound.fx("ding"); }); f.append(c);
   const t = el("a", "cta", "Telegramda yuborish"); t.href = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(txt)}`; t.target = "_blank"; t.rel = "noopener"; s.append(t);
@@ -167,7 +167,7 @@ function hub() {
   mood("happy"); const s = page(`${first(S.a)}, bu yerda bemalol yuring`, "Hech biri majburiy emas, lekin hammasi qiziq."), g = el("div", "cards"); s.append(g);
   const card = (img, t, d, fn, cls = "") => { const b = fn.href ? el("a", "card " + cls) : btn(null, "card " + cls, fn); if (fn.href) { b.href = fn.href; b.target = "_blank"; b.rel = "noopener"; } const x = el("div"); x.append(el("b", "", t), el("span", "", d)); b.append(icon(img, 62), x); g.append(b); };
   card("wrapped-gift", "Sovg‘a yomg‘iri", S.best ? `Rekordingiz: ${S.best}. Yangilaymizmi?` : "30 soniyalik o‘yin va do‘stlar reytingi", game, "hot");
-  card("love-letter", "Do‘stlarimga yuboraman", "Ayiqpolvon endi sizning nomingizdan gaplashadi", () => go("share"));
+  card("love-letter", "Do‘stlarimga yuboraman", `${S.a.gender === "Qiz bola" ? ISM_QIZ : ISM_BOLA} endi sizning nomingizdan gaplashadi`, () => go("share"));
   const left = EXTRA.filter(q => !S.x[q.k]).length; card("soccer-ball", "Qo‘shimcha savollar", left ? "Barsami, Realmi? BMWmi, Mersmi?" : "Hammasiga javob berdingiz", extra);
   if (quizSet().length >= 3) card("thinking-face", "Meni qanchalik bilasiz?", S.a.friendship ? `Do‘stlik foizi: ${S.a.friendship}` : "Do‘stlik foizingizni o‘lchaymiz", quiz);
   card("clapper-board", "2026 sarhisobi", "Videongizni qayta ko‘ring", () => go("video"));
@@ -192,7 +192,7 @@ async function quiz() {
 
 function board(s, mineId) { const w = el("div", "board"); w.append(el("h3", "", "Do‘stlar reytingi")); const ol = el("ol"); if (!top20.length) w.append(el("p", "note", BACKEND ? "Hali hech kim o‘ynamadi. Birinchi bo‘ling!" : "Reyting tez orada ulanadi.")); top20.forEach((t, i) => { const l = el("li", t.id === mineId ? "you" : ""); l.append(el("i", "", String(i + 1)), el("span", "", t.name), el("b", "", String(t.score))); ol.append(l); }); w.append(ol); s.append(w); }
 function game() {
-  main.innerHTML = ""; const id = S.id.slice(-6), s = page("Sovg‘a yomg‘iri", "Barmog‘ingiz bilan Ayiqpolvonni suring va sovg‘alarni qopga yig‘ing."); const r = el("ul", "rules"); [["wrapped-gift", "Sovg‘a, +10"], ["chocolate-bar", "Shokolad, +15"], ["star", "Yulduz, +30"], ["alarm-clock", "Vaqt, +3 soniya"], ["bomb", "Bomba, −20"]].forEach(x => { const l = el("li"); l.append(icon(x[0], 40), el("span", "", x[1])); r.append(l); }); s.append(r, el("p", "note", "Ketma-ket 5 ta tutsangiz, ochkolar ×2, keyin ×3... ×5 gacha ko‘payadi."), btn("O‘yinni boshlash", "cta", play)); board(s, id); home(s);
+  main.innerHTML = ""; const id = S.id.slice(-6), s = page("Sovg‘a yomg‘iri", `Barmog‘ingiz bilan ${CHAR}ni suring va sovg‘alarni qopga yig‘ing.`); const r = el("ul", "rules"); [["wrapped-gift", "Sovg‘a, +10"], ["chocolate-bar", "Shokolad, +15"], ["star", "Yulduz, +30"], ["alarm-clock", "Vaqt, +3 soniya"], ["bomb", "Bomba, −20"]].forEach(x => { const l = el("li"); l.append(icon(x[0], 40), el("span", "", x[1])); r.append(l); }); s.append(r, el("p", "note", "Ketma-ket 5 ta tutsangiz, ochkolar ×2, keyin ×3... ×5 gacha ko‘payadi."), btn("O‘yinni boshlash", "cta", play)); board(s, id); home(s);
   function play() {
     main.innerHTML = ""; document.body.classList.add("quiet", "playing"); const g = el("div", "game"), h = el("div", "hud"), cv = el("canvas"), A = el("b", "", "0"), M = el("b", "mul", "×1"), T = el("b", "", "30"); h.append(A, M, T); g.append(h, cv); main.append(g);
     startGame(cv, (x, t, m) => { A.textContent = x; T.textContent = t; T.classList.toggle("low", t <= 5); M.textContent = "×" + m; M.classList.toggle("up", m > 1); }, async (x, c) => {
@@ -203,4 +203,4 @@ function game() {
   }
 }
 
-loadMomiq(); gate();
+$("#momiq").setAttribute("aria-label", CHAR); loadMomiq(); gate();
