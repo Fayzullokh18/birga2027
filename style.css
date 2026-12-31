@@ -14,13 +14,13 @@ body{display:flex;flex-direction:column;height:var(--vh)}
 .gate #count{display:grid;grid-template-columns:repeat(4,auto);gap:2px 22px;padding-top:calc(26px + env(safe-area-inset-top))}.gate #count p{grid-column:1/-1;text-align:center;font-size:17px;color:var(--snow)}.gate #count span{flex-direction:column;align-items:center;gap:0}.gate #count b{font-size:46px;line-height:1.1}.gate #count i{font-size:14px;color:var(--snow)}.gate #count .hb{grid-column:1/-1;font-size:40px}
 .gate #count:has(span:nth-of-type(3):last-child){grid-template-columns:repeat(3,auto)}
 #stage{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:center;gap:10px;padding:4px 12px 0;flex:none;transition:margin .25s}
-#momiq{width:158px;transform-origin:50% 100%}#momiq svg{display:block;width:100%;height:auto;animation:br 3.4s ease-in-out infinite;transform-origin:50% 100%}
+#momiq{position:relative;width:158px;transform-origin:50% 100%}#momiq .mq{display:block;filter:drop-shadow(0 8px 14px #0007);width:100%;height:auto;animation:br 3.4s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes br{50%{transform:scale(1.02,.98)}}
-.m-laugh svg{animation:lol .32s ease-in-out 6 alternate!important}@keyframes lol{to{transform:translateY(-7px) rotate(2.5deg)}}
-.m-wow svg{animation:jump .5s ease-out!important}@keyframes jump{35%{transform:translateY(-20px) scale(.96,1.06)}}
-.m-love svg{animation:sway .9s ease-in-out 4 alternate!important}@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
-.m-sad svg{transform:scale(1,.96)}.eye{animation:bl 4.6s infinite;transform-box:fill-box;transform-origin:center}@keyframes bl{0%,95%,100%{transform:none}97%{transform:scaleY(.08)}}
-.snot{animation:sn 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:0 100%}@keyframes sn{50%{transform:scale(1.7)}}
+.m-laugh .mq{animation:lol .32s ease-in-out 6 alternate!important}@keyframes lol{to{transform:translateY(-7px) rotate(2.5deg)}}
+.m-wow .mq{animation:jump .5s ease-out!important}@keyframes jump{35%{transform:translateY(-20px) scale(.96,1.06)}}
+.m-love .mq{animation:sway .9s ease-in-out 4 alternate!important}@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.m-sad .mq{transform:scale(1,.96)}
+.mb{position:absolute;right:-4%;top:-8%;width:34%;aspect-ratio:1;display:grid;place-items:center;border-radius:50% 50% 50% 8%;background:#fff;box-shadow:0 4px 14px #0006;animation:mb .35s cubic-bezier(.3,1.6,.6,1)}.mb img{width:72%;display:block}@keyframes mb{from{transform:scale(0)}}
 #tv{position:relative;width:216px;height:216px;padding:8px;border-radius:20px;background:#8a4b32;box-shadow:inset 0 0 0 3px #b56a45,0 10px 24px #0006;margin-top:14px;flex:none}
 #tv:before{content:"";position:absolute;left:50%;top:-20px;width:70px;height:22px;transform:translateX(-50%);background:linear-gradient(55deg,transparent 47%,#cfd8f3 47% 52%,transparent 52%) 100% 0/50% 100% no-repeat,linear-gradient(-55deg,transparent 47%,#cfd8f3 47% 52%,transparent 52%) 0 0/50% 100% no-repeat}
 #tv iframe,#yt{width:200px;height:200px;border:0;display:block;background:#05070f;border-radius:6px}#tvmsg{display:none}
@@ -71,4 +71,4 @@ h1,h2{font:400 32px/1.12 "Yeseva One",serif;text-wrap:balance}h1{color:var(--lam
 @media(max-height:700px) and (max-width:899px){.gate #momiq{width:min(50vw,27vh)}.hello{padding:16px 16px 12px;gap:9px}.hello .lead{font-size:16px}.gate #stage{padding-top:0}}
 @media(max-width:374px){#count{gap:9px}#count p{font-size:12px}}
 .link{display:flex;align-items:center;gap:10px;width:100%;background:var(--panel);border-radius:18px;padding:10px 10px 10px 16px;text-align:left}.link span{flex:1;min-width:0;overflow-wrap:anywhere;font-size:15px;user-select:all}a.cta{text-decoration:none;display:inline-flex;align-items:center}
-.page .note{color:var(--snow)}body:not(.gate) #scene svg{filter:brightness(.3)}#momiq svg{overflow:visible}
+.page .note{color:var(--snow)}body:not(.gate) #scene svg{filter:brightness(.3)}

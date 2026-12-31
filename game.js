@@ -1,4 +1,4 @@
-// "Sovg‘a yomg‘iri": Momiq qopi bilan tushayotgan sovg‘alarni tutadi. 30 soniya, ketma-ket tutilsa ochko ko‘payadi.
+// "Sovg‘a yomg‘iri": Maxluq qopi bilan tushayotgan sovg‘alarni tutadi. 30 soniya, ketma-ket tutilsa ochko ko‘payadi.
 function startGame(cv, onHud, onEnd) {
   const c = cv.getContext("2d"), T = { "wrapped-gift": [10, 40], "chocolate-bar": [15, 20], "star": [30, 9], "alarm-clock": [0, 5], "bomb": [-20, 20] };
   const im = {}; Object.keys(T).forEach(k => { im[k] = new Image(); im[k].src = `img/${k}.webp`; });
