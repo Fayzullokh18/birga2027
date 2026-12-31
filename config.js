@@ -1,5 +1,5 @@
 // Javoblar jadvaliga ulanish manzili (Google Apps Script). Qolgan sozlamalar jadvalning o‘zida.
-const BACKEND = "";
+const BACKEND = "https://script.google.com/macros/s/AKfycbwImcHeq5u6ZGAalOn0C8DtmS8Tbk1tEZSEMzeo-atqrWKb72ml1PfFjzNsW4QTacBC/exec";
 const NEW_YEAR = new Date("2027-01-01T00:00:00+05:00").getTime();
 
 // Qahramonlar ismi: BOLA asosiy sahifada va yigitlar havolasida, QIZ qizlar havolasida (qiz.html) chiqadi.
