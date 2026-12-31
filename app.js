@@ -68,9 +68,10 @@ function go(p) { if (p) { S.phase = p; save(); } document.body.classList.remove(
 // --- suhbat
 let log, dock;
 function chatUI() { log = el("div", "log"); log.setAttribute("aria-live", "polite"); dock = el("div", "dock"); main.append(log, dock); }
+const trim = () => { while (log.childElementCount > 3) log.firstChild.remove(); }; // eski gaplar ketadi, savol o‘rtada turadi
 const down = () => log.scrollTo({ top: 1e6, behavior: calm ? "auto" : "smooth" });
-async function say(t, m) { const b = el("div", "msg them"); b.append(el("span", "dots", "• • •")); log.append(b); down(); await wait(Math.min(1100, 350 + t.length * 7)); b.textContent = t; if (m) mood(m); Sound.fx("pop"); down(); }
-function mine(t) { log.append(el("div", "msg me", t)); down(); }
+async function say(t, m) { const b = el("div", "msg them"); b.append(el("span", "dots", "• • •")); log.append(b); trim(); down(); await wait(Math.min(1100, 350 + t.length * 7)); b.textContent = t; if (m) mood(m); Sound.fx("pop"); down(); }
+function mine(t) { log.append(el("div", "msg me", t)); trim(); down(); }
 const res = (v, a) => typeof v === "function" ? v(a) : v;
 
 function ask(q, a) {
