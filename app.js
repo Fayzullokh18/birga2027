@@ -11,7 +11,7 @@ const rand = n => Array.from({ length: n }, () => "abcdefghijklmnopqrstuvwxyz012
 let S = {}; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { }
 if (!S.id) S = { id: rand(16), a: {}, x: {}, step: 0, phase: "chat", best: 0 };
 if (!S.ref) S.ref = rand(10);
-if (!S.a.promise) S.step = Math.min(S.step, QUESTIONS.length - 1); // savollar soni o‘zgarsa ham oxirgisi qolib ketmasin
+if (S.phase === "chat") { const i = QUESTIONS.findIndex(q => S.a[q.k] === undefined); S.step = i < 0 ? QUESTIONS.length : i; } // savollar tartibi o‘zgarsa ham hech biri qolib ketmaydi
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
 let me = {}, set = {}, top20 = [];
 // HOST: qahramon kimning nomidan gapiradi. Asosiy havolada Fayzulloh, zanjir havolasida uni yuborgan do‘st.
@@ -169,27 +169,10 @@ function hub() {
   const card = (img, t, d, fn, cls = "") => { const b = fn.href ? el("a", "card " + cls) : btn(null, "card " + cls, fn); if (fn.href) { b.href = fn.href; b.target = "_blank"; b.rel = "noopener"; } const x = el("div"); x.append(el("b", "", t), el("span", "", d)); b.append(icon(img, 62), x); g.append(b); };
   card("wrapped-gift", "Sovg‘a yomg‘iri", S.best ? `Rekordingiz: ${S.best}. Yangilaymizmi?` : "30 soniyalik o‘yin va do‘stlar reytingi", game, "hot");
   card("love-letter", "Do‘stlarimga yuboraman", `${S.a.gender === "Qiz bola" ? ISM_QIZ : ISM_BOLA} endi sizning nomingizdan gaplashadi`, () => go("share"));
-  const left = EXTRA.filter(q => !S.x[q.k]).length; card("soccer-ball", "Qo‘shimcha savollar", left ? "Barsami, Realmi? BMWmi, Mersmi?" : "Hammasiga javob berdingiz", extra);
-  if (quizSet().length >= 3) card("thinking-face", "Meni qanchalik bilasiz?", S.a.friendship ? `Do‘stlik foizi: ${S.a.friendship}` : "Do‘stlik foizingizni o‘lchaymiz", quiz);
   card("clapper-board", "2026 sarhisobi", "Videongizni qayta ko‘ring", () => go("video"));
   const tg = safe(set.telegram), yt = safe(set.youtube); if (tg) card("speech-balloon", "Hammamiz bir guruhda", "Telegram guruhiga qo‘shiling", { href: tg }); if (yt) card("rocket", "Try Again", "YouTube kanalimizga kirib ko‘ring", { href: yt });
 }
 const home = s => s.append(btn("Orqaga", "ghost", () => go("hub")));
-
-async function extra() {
-  main.innerHTML = ""; chatUI(); const Q = EXTRA.filter(q => !S.x[q.k]); let stop = false;
-  if (!Q.length) await say("Hammasiga javob bergansiz, savollarim tugadi!", "laugh");
-  for (const q of Q) { await say(q.q, "think"); if (!log.isConnected) return; const p = ask({ type: "one", opts: q.opts }, S.a); dock.append(btn("Yetar, orqaga", "skip", () => go("hub"))); const v = await p; S.x[q.k] = v; save(); const [t, m] = extraReact(q, v, me); await say(t, m); await wait(500); }
-  if (!log.isConnected) return; if (Q.length) await say("Tamom! Endi sizni ancha yaxshi bilaman.", "love"); dock.append(btn("Orqaga", "cta", () => go("hub")));
-}
-
-const quizSet = () => { const L = EXTRA.filter(q => q.opts.some(x => same(x.v, me[q.k]))).map(q => ({ q: `${HOST} nimani tanlaydi? ${q.q}`, opts: q.opts, ok: q.opts.find(x => same(x.v, me[q.k])).v })); const k = num(me.farzand); if (k) L.push({ q: `${HOST}lar oilada nechta farzand?`, opts: [...new Set([k, k + 1, k > 1 ? k - 1 : k + 2, k + 3])].sort((a, b) => a - b).map(x => o(String(x))), ok: String(k) }); if (me.viloyat && REGIONS.some(r => same(r, me.viloyat))) { const R = REGIONS.filter(r => !same(r, me.viloyat)).sort(() => Math.random() - .5).slice(0, 3); L.push({ q: `${HOST} qayerlik?`, opts: [...R, me.viloyat].sort().map(x => o(x)), ok: me.viloyat }); } return L; };
-async function quiz() {
-  main.innerHTML = ""; chatUI(); const Q = quizSet().sort(() => Math.random() - .5).slice(0, 7); let n = 0; await say("Endi rollar almashdi: savollar men haqimda. Do‘stligimiz sinovda!", "cool");
-  for (const q of Q) { await say(q.q, "think"); if (!log.isConnected) return; const v = await ask({ type: "one", opts: q.opts }, S.a), r = v === q.ok; n += r; Sound.fx(r ? "ding" : "bad"); await say(r ? "To‘g‘ri! Yuragim iliq bo‘lib ketdi." : `Voy... To‘g‘ri javob: ${q.ok}. Mayli, hech kimga aytmayman.`, r ? "love" : "sad"); }
-  if (!log.isConnected) return; const p = Math.round(n / Q.length * 100); S.a.friendship = p + "%"; save(true); if (p > 60) Scene.show(5);
-  await say(`Do‘stlik foizi: ${p}%. ${p === 100 ? "Siz mening kundaligimni o‘qiganmisiz?" : p > 60 ? "Haqiqiy do‘st! Choy mendan." : p > 30 ? "Yomon emas, lekin ko‘proq uchrashib turishimiz kerak." : "Qayta tanishamiz: men ${HOST}, xursandman!"}`, p > 60 ? "love" : p > 30 ? "laugh" : "sad"); dock.append(btn("Orqaga", "cta", () => go("hub")));
-}
 
 function board(s, mineId) { const w = el("div", "board"); w.append(el("h3", "", "Do‘stlar reytingi")); const ol = el("ol"); if (!top20.length) w.append(el("p", "note", BACKEND ? "Hali hech kim o‘ynamadi. Birinchi bo‘ling!" : "Reyting tez orada ulanadi.")); top20.forEach((t, i) => { const l = el("li", t.id === mineId ? "you" : ""); l.append(el("i", "", String(i + 1)), el("span", "", t.name), el("b", "", String(t.score))); ol.append(l); }); w.append(ol); s.append(w); }
 function game() {

@@ -52,29 +52,11 @@ const QUESTIONS = [
       ? [o("“Hech narsa bo‘lmadi” deb xafa bo‘lishni", "thinking-face"), o("“Besh daqiqada tayyorman” deyishni", "alarm-clock"), o("Kiyim ko‘p, lekin kiyishga yo‘q deyishni", "gem-stone"), o("Kechasi serial ko‘rishni", "clapper-board"), ...(adult(a) ? [o("Bo‘sh yurishni: to‘y qilamiz", "ring")] : []), o("Dietani", "shortcake")]
       : [...(adult(a) ? [o("Bo‘ydoqlikni", "ring")] : []), o("“Yo‘ldaman” deb uyda o‘tirishni", "bed"), o("Dangasalikni", "couch-and-lamp"), o("Kechasi o‘yin o‘ynashni", "video-game"), o("“Ertadan sport” deyishni", "trophy"), o("Qarz berishni", "money-bag")],
     r: (a, me) => { const s = /ydoqlikni|to‘y/.test(a.quit) ? ["To‘xtang, to‘xtang! Mana bu katta yangilik-ku!", "wow"] : /Dietani/.test(a.quit) ? ["Donolik! Tort ham yolg‘iz qolmasligi kerak.", "love"] : /Qarz/.test(a.quit) ? ["Voy, men endi so‘ramoqchi edim...", "sad"] : ["Guvoh bo‘ldim. Birinchi yanvarda tekshiraman, ikkinchisida kechiraman.", "laugh"]; return me.tashlayman ? [`${s[0]} ${/ydoq/.test(a.quit) && /ydoq/.test(me.tashlayman) ? "Men ham aynan shuni tashlayman, poyga qilamizmi?" : `Men esa ${me.tashlayman} tashlayman.`}`, s[1]] : s; } },
-  { k: "bestfriend", type: "runaway", q: "2027-yilda ham do‘st bo‘lib qolamizmi?", yes: "Ha, albatta!", no: "Yo‘q",
-    r: () => ["Bilardim! Bu do‘stlik endi rasman uzaytirildi.", "love"] },
-  { k: "promise", type: "one", q: "Oxirgi savol. 2027-yil uchun bitta va’da tanlang, shartnoma tuzamiz.", opts: [o("Har oy bitta kitob o‘qiyman", "books"), o("Sport bilan do‘stlashaman", "soccer-ball"), o("Telefonni kamroq ushlayman", "mobile-phone"), o("Yangi til o‘rganaman", "speech-balloon"), o("Yaqinlarimga ko‘proq vaqt ajrataman", "red-heart"), o("Orzuimga birinchi qadamni qo‘yaman", "rocket")],
+  { k: "promise", type: "one", q: "2027-yil uchun bitta va’da tanlang, shartnoma tuzamiz.", opts: [o("Har oy bitta kitob o‘qiyman", "books"), o("Sport bilan do‘stlashaman", "soccer-ball"), o("Telefonni kamroq ushlayman", "mobile-phone"), o("Yangi til o‘rganaman", "speech-balloon"), o("Yaqinlarimga ko‘proq vaqt ajrataman", "red-heart"), o("Orzuimga birinchi qadamni qo‘yaman", "rocket")],
     r: () => ["Bo‘ldi, orqaga yo‘l yo‘q. Hujjatni tayyorlayapman!", "cool"] },
+  { k: "bestfriend", type: "runaway", q: "Oxirgi savol: 2027-yilda ham do‘st bo‘lib qolamizmi?", yes: "Ha, albatta!", no: "Yo‘q",
+    r: () => ["Bilardim! Bu do‘stlik endi rasman uzaytirildi.", "love"] },
 ];
-
-// Qo‘shimcha savollar: me[k] to‘ldirilgan bo‘lsa, Fayzullohning javobi ham aytiladi va viktorinaga tushadi.
-const EXTRA = [
-  { k: "klub", q: "Barsami, Realmi?", opts: [o("Barsa", "soccer-ball"), o("Real", "crown")] },
-  { k: "mashina", q: "BMWmi, Mersedesmi?", opts: [o("BMW", "racing-car"), o("Mersedes", "star")] },
-  { k: "telefon", q: "iPhonemi, Samsungmi yoki Redmi?", opts: [o("iPhone", "mobile-phone"), o("Samsung", "glowing-star"), o("Redmi", "rocket")] },
-  { k: "taom", q: "Oshmi, somsami?", opts: [o("Osh", "pot-of-food"), o("Somsa", "dumpling")] },
-  { k: "ichimlik", q: "Choymi, kofemi?", opts: [o("Choy", "teacup-without-handle"), o("Kofe", "hot-beverage")] },
-  { k: "fasl", q: "Qishmi, yozmi?", opts: [o("Qish", "snowman"), o("Yoz", "sun")] },
-  { k: "uyqu", q: "Tungi boyo‘g‘limi, tonggi xo‘rozmi?", opts: [o("Tungi boyo‘g‘li", "owl"), o("Tonggi xo‘roz", "rooster")] },
-  { k: "dam", q: "Tog‘mi, dengizmi?", opts: [o("Tog‘", "snow-capped-mountain"), o("Dengiz", "beach-with-umbrella")] },
-];
-function extraReact(q, v, me) {
-  if (!me[q.k]) return [["Yozib oldim. Bu tanlov sud qilinmaydi.", "Hm, qiziq tanlov!", "Shunday deb o‘ylagandim."][q.k.length % 3], "happy"];
-  if (/ ham, /.test(me[q.k])) return [`Men tanlay olmadim: ${me[q.k].toLowerCase()}! Ochko‘zman, bilaman.`, "laugh"];
-  if (q.k === "telefon" && same(me.telefon, "Redmi") && !same(v, "Redmi")) return ["Hurmat qilaman, lekin Redmiga yetadigani yo‘q. Bu mavzuda bahslashmayman!", "cool"];
-  return same(v, me[q.k]) ? [`Men ham ${me[q.k]}! Qo‘l tashlang!`, "love"] : [`Men-ku ${me[q.k]} tomondaman. Do‘stligimiz sinovdan o‘tyapti...`, "wow"];
-}
 
 // Sovg‘alar hech kimga xarajat qilmaydi: guvohnoma, suhbat va ekrandagi tabriknoma.
 function gifts(a) {
